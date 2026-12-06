@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "icom-time-sync"
+version = "3.0.0"
+description = "Set an Icom radio's clock (date and time) from your computer's clock over CI-V."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["pyserial>=3.5"]
+authors = [{ name = "Kevin Loughin, KB9RLW" }]
+keywords = ["ham radio", "icom", "ic-7300", "ci-v", "cat", "clock", "time sync"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Environment :: Console",
+    "Topic :: Communications :: Ham Radio",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+icom-time-sync = "Set_IC7300_time:main"
+
+[tool.setuptools]
+py-modules = ["Set_IC7300_time"]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+python_files = ["test_*.py"]
