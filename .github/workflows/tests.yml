@@ -11,6 +11,15 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python-version: ["3.9", "3.13"]
+        # ubuntu-latest is now Ubuntu 26.04, which has no Python 3.9 build.
+        # pyproject.toml still declares requires-python >= 3.9, so keep
+        # testing 3.9 on Linux with Ubuntu 24.04, which still offers it.
+        exclude:
+          - os: ubuntu-latest
+            python-version: "3.9"
+        include:
+          - os: ubuntu-24.04
+            python-version: "3.9"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
