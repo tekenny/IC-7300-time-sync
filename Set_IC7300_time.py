@@ -13,10 +13,10 @@
 # Also the serial port name for your IC-7300 on your computer. Change to 
 # match your setup. i.e. COM3 or similar for windows.
 #
-baudrate = 9600  #change to match your radio
+baudrate = 19200  #change to match your radio
 gmtoffset = 0  #change to a negative or positive offset from GMT if you
 #               want to use local time.  i.e. -5 for EST
-serialport = "/dev/ttyUSB0"  # Serial port of your radios serial interface.
+serialport = "COM9"  # Serial port of your radios serial interface.
 
 # Defining the command to set the radios time in hex bytes.
 preamble = ["0xFE", "0xFE", "0x94", "0xE0", "0x1A", "0x05", "0x00", "0x95"]
